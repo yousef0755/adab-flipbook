@@ -64,7 +64,7 @@ body.immersive #immNum{display:block}
     <button id="zclose" aria-label="回到翻书">回到翻书</button>
   </div>
 </div>
-<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 两指张开放大、捏回去还原（全屏里也行）</div>
+<div class="tip" id="tip">样张：前 24 页 · 左右滑或点两侧翻页 · 两指张开放大、捏回去还原（全屏里也行）</div>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
@@ -80,7 +80,8 @@ body.immersive #immNum{display:block}
     width:550,height:778,size:'stretch',
     minWidth:260,maxWidth:1414,minHeight:368,maxHeight:2000,
     showCover:true,usePortrait:true,mobileScrollSupport:false,
-    maxShadowOpacity:0.35,flippingTime:700,autoSize:true
+    maxShadowOpacity:0.35,flippingTime:700,autoSize:true,
+    useMouseEvents:false   // 手势全由下面自己处理：滑动、点两侧翻页，两指放大
   });
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
   var num=document.getElementById('num');
@@ -96,32 +97,29 @@ body.immersive #immNum{display:block}
   document.getElementById('next').onclick=function(){flip.flipNext();};
   document.getElementById('aPrev').onclick=function(){flip.flipPrev();};
   document.getElementById('aNext').onclick=function(){flip.flipNext();};
-  // 单指左右滑翻页（自己判，不全靠翻页库的拖角）
+  // 单指：左右滑翻页；轻点左侧三分之一上一页、右侧三分之一下一页
   var sx=0, sy=0, st0=0, one=false, stage=document.getElementById('stage');
   stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){one=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st0=Date.now();} else one=false; },{capture:true,passive:true});
+  stage.addEventListener('touchmove',function(e){ if(one && e.touches.length===1){ var dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy; if(Math.abs(dx)>Math.abs(dy)) e.preventDefault(); } },{capture:true,passive:false});
+  function sideTap(x){ var r=stage.getBoundingClientRect(), f=(x-r.left)/r.width; if(f<0.33) flip.flipPrev(); else if(f>0.67) flip.flipNext(); }
   stage.addEventListener('touchend',function(e){
     if(!one||e.touches.length) return; one=false;
-    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3 && Date.now()-st0<800){
-      var before=cur();
-      setTimeout(function(){ var s='read'; try{s=flip.getState();}catch(x){} if(s==='read' && cur()===before){ if(dx<0) flip.flipNext(); else flip.flipPrev(); } },80);
-    }
-  },{capture:true});
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, dt=Date.now()-st0;
+    if(Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)*1.2){ if(dx<0) flip.flipNext(); else flip.flipPrev(); e.preventDefault(); }
+    else if(Math.abs(dx)<10 && Math.abs(dy)<10 && dt<350){ sideTap(t.clientX); e.preventDefault(); }
+  },{capture:true,passive:false});
+  stage.addEventListener('click',function(e){ sideTap(e.clientX); });   // 电脑鼠标点两侧
+  document.addEventListener('keydown',function(e){ if(zoom.classList.contains('on')) return; if(e.key==='ArrowRight') flip.flipNext(); if(e.key==='ArrowLeft') flip.flipPrev(); });
 
   // 放大看
   var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
   function setZ(v){z=Math.max(1,Math.min(4,v)); zimg.style.width=(z*100)+'%'; zpct.textContent=Math.round(z*100)+'%';}
   document.getElementById('zoomBtn').onclick=function(){openZoom(2);};
   function openZoom(lv){zimg.src=src[cur()]; setZ(lv||2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;}
-  // 在书上两指一捏、或双击，直接进放大
-  var lastTap=0;
+  // 在书上两指一捏，直接进放大
   stage.addEventListener('touchstart',function(e){
-    if(e.touches.length>=2){e.preventDefault(); e.stopPropagation(); openZoom(2);}
+    if(e.touches.length>=2){e.preventDefault(); e.stopPropagation(); one=false; openZoom(2);}
   },{capture:true,passive:false});
-  stage.addEventListener('touchend',function(e){
-    if(e.changedTouches.length===1 && e.touches.length===0){var t=Date.now(); if(t-lastTap<300){openZoom(2); lastTap=0;} else lastTap=t;}
-  },{capture:true});
-  stage.addEventListener('dblclick',function(){openZoom(2);});
   // 放大层里两指捏合调大小
   var pd=0, pz=1;
   function dist(t){var dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.sqrt(dx*dx+dy*dy);}
