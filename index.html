@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>伊斯兰礼仪大全 · 萧林周 译（样张）</title>
+<title>伊斯兰礼仪大全 · 萧林周 译</title>
 <style>
-:root{--bg:#f4f1ea;--ink:#2a2a2a;--muted:#8a8478;--gold:#a8863a;--bar:#ffffffee}
+:root{--bg:#f4f1ea;--ink:#2a2a2a;--muted:#8a8478;--gold:#a8863a;--bar:#ffffffee;--edge:#e3ddd0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif SC","PingFang SC",serif;-webkit-tap-highlight-color:transparent}
 body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
@@ -16,12 +16,11 @@ body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
 #book{margin:0 auto}
 .page{background:#fff;overflow:hidden}
 .page img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
-.bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid #e3ddd0;flex-wrap:nowrap}
-.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;white-space:nowrap}
+.bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--edge)}
+.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 9px;white-space:nowrap}
 .bar button:active{background:#f3ecdf}
-#num{font-size:13px;color:var(--muted);min-width:54px;text-align:center}
+#num{font-size:13px;color:var(--muted);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
 .tip{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2a2a2acc;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;transition:opacity .6s;pointer-events:none;z-index:5;max-width:90vw;text-align:center}
-/* 全屏（iPhone 不支持网页真全屏时：藏掉底栏，只留一个小按钮） */
 body.immersive .bar{display:none}
 body.immersive #stage{padding:0}
 #exitImm{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;border:1px solid #d8cfbd;background:#ffffffdd;border-radius:16px;padding:6px 12px}
@@ -32,22 +31,35 @@ body.immersive #exitImm{display:block}
 body.immersive .arrow{display:block}
 #immNum{display:none;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font-size:12px;color:var(--muted);background:#ffffffcc;border-radius:10px;padding:3px 8px}
 body.immersive #immNum{display:block}
-/* 放大看：单独一层，手指可自由拖动，按钮调大小 */
 #zoom{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
 #zoom.on{display:flex}
-#zbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#zbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 #zimg{display:block;width:100%;max-width:none;height:auto;margin:0 auto}
-.zbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e3ddd0;background:#fff}
+.zbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--edge);background:#fff}
 .zbar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:8px 12px}
 #zpct{font-size:13px;color:var(--muted);min-width:44px;text-align:center}
+#drawer{display:none;position:fixed;inset:0;z-index:20}
+#drawer.on{display:block}
+#drawer .shade{position:absolute;inset:0;background:#0006}
+#drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,420px);background:#fffdf8;display:flex;flex-direction:column;box-shadow:2px 0 18px #0003}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--edge);font-size:17px;font-weight:700}
+.phead button{font:inherit;font-size:14px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:6px 10px}
+.jump{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--edge);align-items:center;font-size:14px;color:var(--muted)}
+.jump input{width:80px;font:inherit;font-size:15px;padding:6px 8px;border:1px solid #d8cfbd;border-radius:8px}
+.jump button{font:inherit;font-size:14px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:6px 10px}
+#toc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.ti{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee6d9;background:transparent;padding:12px 16px;font:inherit;font-size:15px;color:var(--ink)}
+.ti span:last-child{color:var(--muted);font-size:13px;white-space:nowrap}
+.ti.cur{background:#f3ecdf}
 </style>
 </head>
 <body>
 <div id="stage"><div id="book"></div></div>
 <div class="bar">
-  <button id="prev" aria-label="上一页">上一页</button>
-  <span id="num">1 / 24</span>
-  <button id="next" aria-label="下一页">下一页</button>
+  <button id="prev" aria-label="上一页">‹ 上页</button>
+  <span id="num">1 / 874</span>
+  <button id="next" aria-label="下一页">下页 ›</button>
+  <button id="tocBtn" aria-label="目录">目录</button>
   <button id="zoomBtn" aria-label="放大看这一页">放大</button>
   <button id="fsBtn" aria-label="全屏">全屏</button>
 </div>
@@ -64,78 +76,105 @@ body.immersive #immNum{display:block}
     <button id="zclose" aria-label="回到翻书">回到翻书</button>
   </div>
 </div>
-<div class="tip" id="tip">样张：前 24 页 · 左右滑或点两侧翻页 · 两指张开放大、捏回去还原（全屏里也行）</div>
+<div id="drawer" role="dialog" aria-label="目录">
+  <div class="shade" id="shade"></div>
+  <div class="panel">
+    <div class="phead"><span>目录</span><button id="tocClose">关闭</button></div>
+    <div class="jump">跳到第 <input id="jumpIn" type="number" inputmode="numeric" min="1" max="874"> 页 <button id="jumpGo">去</button> <button id="toCover">封面</button></div>
+    <div id="toc"></div>
+  </div>
+</div>
+<div class="tip" id="tip">左右滑或点两侧翻页 · 两指张开放大、捏回去还原 · 「目录」直接跳</div>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
-  var N=24, book=document.getElementById('book'), src=[];
+  var N=874, TOC=[{"title": "前言", "page": 8}, {"title": "本书大纲", "page": 14}, {"title": "礼仪在先贤传统中的地位", "page": 16}, {"title": "伊斯兰礼仪著述史", "page": 20}, {"title": "对真主及其使者的礼仪", "page": 22}, {"title": "租赁礼仪", "page": 58}, {"title": "为真主而结交的兄弟情谊及其权利", "page": 64}, {"title": "宣礼礼仪", "page": 83}, {"title": "请求准许入内的礼仪", "page": 91}, {"title": "求善拜礼仪", "page": 96}, {"title": "睡醒礼仪", "page": 100}, {"title": "献牲礼仪", "page": 106}, {"title": "坐静礼仪", "page": 109}, {"title": "使用眼线粉的礼仪", "page": 114}, {"title": "饮食礼仪", "page": 116}, {"title": "领导与治理礼仪", "page": 143}, {"title": "劝善戒恶礼仪", "page": 152}, {"title": "穿鞋礼仪", "page": 165}, {"title": "孝敬父母的礼仪", "page": 172}, {"title": "买卖礼仪", "page": 180}, {"title": "打呵欠礼仪", "page": 186}, {"title": "求医治疗礼仪", "page": 189}, {"title": "教养子女礼仪", "page": 193}, {"title": "命名礼仪", "page": 203}, {"title": "使用牙刷枝礼仪", "page": 208}, {"title": "诵读《古兰经》礼仪", "page": 211}, {"title": "忏悔礼仪", "page": 223}, {"title": "夫妻房事礼仪", "page": 231}, {"title": "聚礼日礼仪", "page": 240}, {"title": "丧葬礼仪", "page": 262}, {"title": "奋争礼仪", "page": 292}, {"title": "邻里礼仪", "page": 311}, {"title": "朝觐与副朝礼仪", "page": 317}, {"title": "发誓礼仪", "page": 335}, {"title": "研习并持守《古兰经》者的礼仪", "page": 342}, {"title": "浴室礼仪", "page": 351}, {"title": "离开清真寺礼仪", "page": 356}, {"title": "出门礼仪", "page": 358}, {"title": "进入清真寺礼仪", "page": 360}, {"title": "进入住宅礼仪", "page": 362}, {"title": "祈祷礼仪", "page": 365}, {"title": "宣教礼仪", "page": 383}, {"title": "宰牲礼仪", "page": 396}, {"title": "记念真主礼仪", "page": 400}, {"title": "梦境礼仪", "page": 411}, {"title": "乘骑礼仪", "page": 419}, {"title": "拜访礼仪", "page": 428}, {"title": "旅行礼仪", "page": 434}, {"title": "问安礼仪", "page": 460}, {"title": "饮水礼仪", "page": 473}, {"title": "头发礼仪", "page": 484}, {"title": "施舍礼仪", "page": 493}, {"title": "礼拜礼仪", "page": 503}, {"title": "维系亲属关系礼仪", "page": 538}, {"title": "斋戒礼仪", "page": 545}, {"title": "待客礼仪", "page": 561}, {"title": "道路礼仪", "page": 569}, {"title": "离婚礼仪", "page": 576}, {"title": "求学礼仪", "page": 588}, {"title": "夫妻相处礼仪", "page": 604}, {"title": "打喷嚏礼仪", "page": 619}, {"title": "探望病人礼仪", "page": 624}, {"title": "节日礼仪", "page": 638}, {"title": "大净礼仪", "page": 650}, {"title": "愤怒时的礼仪", "page": 655}, {"title": "教法裁决礼仪", "page": 662}, {"title": "天性礼仪", "page": 671}, {"title": "借贷礼仪", "page": 682}, {"title": "司法礼仪", "page": 690}, {"title": "如厕礼仪", "page": 700}, {"title": "夜间礼拜礼仪", "page": 713}, {"title": "书籍礼仪", "page": 721}, {"title": "衣着与装饰礼仪", "page": 729}, {"title": "会面与握手礼仪", "page": 740}, {"title": "集会礼仪", "page": 745}, {"title": "玩笑礼仪", "page": 758}, {"title": "清真寺礼仪", "page": 764}, {"title": "步行礼仪", "page": 772}, {"title": "灾祸与困厄时的礼仪", "page": 778}, {"title": "劝谏礼仪", "page": 787}, {"title": "婚姻礼仪", "page": 791}, {"title": "睡眠礼仪", "page": 809}, {"title": "电话礼仪", "page": 828}, {"title": "馈赠礼仪", "page": 845}, {"title": "遗嘱礼仪", "page": 850}, {"title": "小净礼仪", "page": 856}, {"title": "婚宴礼仪", "page": 866}, {"title": "结语", "page": 874}], KEY='adab_full_page', book=document.getElementById('book'), src=[], imgs=[];
   for(var i=1;i<=N;i++){
-    var u='p/'+String(i).padStart(3,'0')+'.jpg'; src.push(u);
+    var u='p/'+String(i).padStart(4,'0')+'.webp'; src.push(u);
     var d=document.createElement('div'); d.className='page';
     if(i===1||i===N) d.setAttribute('data-density','hard');
-    var im=document.createElement('img'); im.src=u; im.alt='第'+i+'页'; im.decoding='async';
-    d.appendChild(im); book.appendChild(d);
+    var im=document.createElement('img'); im.alt='第'+i+'页'; im.decoding='async';
+    imgs.push(im); d.appendChild(im); book.appendChild(d);
   }
+  function ensure(c){ for(var k=c-2;k<=c+4;k++){ if(k>=0&&k<N&&!imgs[k].getAttribute('src')) imgs[k].src=src[k]; } }
+  var saved=0; try{ saved=parseInt(localStorage.getItem(KEY),10)||0; }catch(e){}
+  if(saved<0||saved>=N) saved=0;
+  ensure(0); ensure(saved);
   var flip=new St.PageFlip(book,{
     width:550,height:778,size:'stretch',
     minWidth:260,maxWidth:1414,minHeight:368,maxHeight:2000,
     showCover:true,usePortrait:true,mobileScrollSupport:false,
-    maxShadowOpacity:0.35,flippingTime:700,autoSize:true,
-    useMouseEvents:false   // 手势全由下面自己处理：滑动、点两侧翻页，两指放大
+    maxShadowOpacity:0.35,flippingTime:650,autoSize:true,
+    useMouseEvents:false
   });
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
-  var num=document.getElementById('num');
+  var num=document.getElementById('num'), immNum=document.getElementById('immNum');
   function cur(){return flip.getCurrentPageIndex();}
-  function upd(){num.textContent=(cur()+1)+' / '+N; document.getElementById('immNum').textContent=(cur()+1)+' / '+N;
-    try{localStorage.setItem('adab_sample_page',cur());}catch(e){}}
+  function upd(){ var c=cur(); ensure(c); num.textContent=(c+1)+' / '+N; immNum.textContent=(c+1)+' / '+N;
+    try{localStorage.setItem(KEY,c);}catch(e){} }
   flip.on('flip',upd);
-  flip.on('init',function(){
-    try{var s=parseInt(localStorage.getItem('adab_sample_page'),10); if(s>0&&s<N){flip.turnToPage(s);} }catch(e){}
-    upd();
-  });
-  document.getElementById('prev').onclick=function(){flip.flipPrev();};
-  document.getElementById('next').onclick=function(){flip.flipNext();};
-  document.getElementById('aPrev').onclick=function(){flip.flipPrev();};
-  document.getElementById('aNext').onclick=function(){flip.flipNext();};
+  flip.on('changeState',function(){ ensure(cur()); });
+  flip.on('init',function(){ if(saved>0) flip.turnToPage(saved); upd(); });
+  function next(){ ensure(cur()+2); flip.flipNext(); }
+  function prev(){ ensure(cur()-2); flip.flipPrev(); }
+  function go(p){ p=Math.max(0,Math.min(N-1,p)); ensure(p); flip.turnToPage(p); upd(); }
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('next').onclick=next;
+  document.getElementById('aPrev').onclick=prev;
+  document.getElementById('aNext').onclick=next;
+
   // 单指：左右滑翻页；轻点左侧三分之一上一页、右侧三分之一下一页
   var sx=0, sy=0, st0=0, one=false, stage=document.getElementById('stage');
-  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){one=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st0=Date.now();} else one=false; },{capture:true,passive:true});
+  var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
+  stage.addEventListener('touchstart',function(e){
+    if(e.touches.length>=2){ e.preventDefault(); e.stopPropagation(); one=false; openZoom(2); return; }
+    one=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st0=Date.now();
+  },{capture:true,passive:false});
   stage.addEventListener('touchmove',function(e){ if(one && e.touches.length===1){ var dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy; if(Math.abs(dx)>Math.abs(dy)) e.preventDefault(); } },{capture:true,passive:false});
-  function sideTap(x){ var r=stage.getBoundingClientRect(), f=(x-r.left)/r.width; if(f<0.33) flip.flipPrev(); else if(f>0.67) flip.flipNext(); }
+  function sideTap(x){ var r=stage.getBoundingClientRect(), f=(x-r.left)/r.width; if(f<0.33) prev(); else if(f>0.67) next(); }
   stage.addEventListener('touchend',function(e){
     if(!one||e.touches.length) return; one=false;
     var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, dt=Date.now()-st0;
-    if(Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)*1.2){ if(dx<0) flip.flipNext(); else flip.flipPrev(); e.preventDefault(); }
+    if(Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)*1.2){ if(dx<0) next(); else prev(); e.preventDefault(); }
     else if(Math.abs(dx)<10 && Math.abs(dy)<10 && dt<350){ sideTap(t.clientX); e.preventDefault(); }
   },{capture:true,passive:false});
-  stage.addEventListener('click',function(e){ sideTap(e.clientX); });   // 电脑鼠标点两侧
-  document.addEventListener('keydown',function(e){ if(zoom.classList.contains('on')) return; if(e.key==='ArrowRight') flip.flipNext(); if(e.key==='ArrowLeft') flip.flipPrev(); });
+  stage.addEventListener('click',function(e){ sideTap(e.clientX); });
+  document.addEventListener('keydown',function(e){ if(zoom.classList.contains('on')||drawer.classList.contains('on')) return; if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); });
 
   // 放大看
-  var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
   function setZ(v){z=Math.max(1,Math.min(4,v)); zimg.style.width=(z*100)+'%'; zpct.textContent=Math.round(z*100)+'%';}
+  function openZoom(lv){ zimg.src=src[cur()]; setZ(lv||2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0; }
   document.getElementById('zoomBtn').onclick=function(){openZoom(2);};
-  function openZoom(lv){zimg.src=src[cur()]; setZ(lv||2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;}
-  // 在书上两指一捏，直接进放大
-  stage.addEventListener('touchstart',function(e){
-    if(e.touches.length>=2){e.preventDefault(); e.stopPropagation(); one=false; openZoom(2);}
-  },{capture:true,passive:false});
-  // 放大层里两指捏合调大小
   var pd=0, pz=1;
   function dist(t){var dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.sqrt(dx*dx+dy*dy);}
   zbox.addEventListener('touchstart',function(e){ if(e.touches.length===2){pd=dist(e.touches); pz=z;} },{passive:true});
   zbox.addEventListener('touchmove',function(e){
-    if(e.touches.length===2&&pd>0){e.preventDefault();
+    if(e.touches.length===2&&pd>0){ e.preventDefault();
       var cx=(zbox.scrollLeft+zbox.clientWidth/2)/zimg.offsetWidth, cy=(zbox.scrollTop+zbox.clientHeight/2)/zimg.offsetHeight;
       var want=pz*dist(e.touches)/pd;
-      if(want<0.85){pd=0; zoom.classList.remove('on'); return;}  // 捏小到底＝回到翻书
+      if(want<0.85){ pd=0; zoom.classList.remove('on'); return; }
       setZ(want);
-      zbox.scrollLeft=cx*zimg.offsetWidth-zbox.clientWidth/2; zbox.scrollTop=cy*zimg.offsetHeight-zbox.clientHeight/2;}
+      zbox.scrollLeft=cx*zimg.offsetWidth-zbox.clientWidth/2; zbox.scrollTop=cy*zimg.offsetHeight-zbox.clientHeight/2; }
   },{passive:false});
   zbox.addEventListener('touchend',function(e){ if(e.touches.length<2) pd=0; });
   document.getElementById('zin').onclick=function(){setZ(z+0.5);};
   document.getElementById('zout').onclick=function(){setZ(z-0.5);};
   document.getElementById('zclose').onclick=function(){zoom.classList.remove('on');};
+
+  // 目录
+  var drawer=document.getElementById('drawer'), tocEl=document.getElementById('toc');
+  TOC.forEach(function(t){
+    var b=document.createElement('button'); b.className='ti'; b.dataset.p=t.page;
+    var a=document.createElement('span'); a.textContent=t.title; var c=document.createElement('span'); c.textContent='第 '+t.page+' 页';
+    b.appendChild(a); b.appendChild(c); b.onclick=function(){ drawer.classList.remove('on'); go(t.page-1); }; tocEl.appendChild(b);
+  });
+  function openToc(){ var c=cur()+1, best=null; Array.prototype.forEach.call(tocEl.children,function(b){ b.classList.remove('cur'); if(+b.dataset.p<=c) best=b; });
+    if(best){ best.classList.add('cur'); } drawer.classList.add('on'); if(best) best.scrollIntoView({block:'center'}); }
+  document.getElementById('tocBtn').onclick=openToc;
+  document.getElementById('tocClose').onclick=function(){drawer.classList.remove('on');};
+  document.getElementById('shade').onclick=function(){drawer.classList.remove('on');};
+  document.getElementById('jumpGo').onclick=function(){ var v=parseInt(document.getElementById('jumpIn').value,10); if(v>=1&&v<=N){ drawer.classList.remove('on'); go(v-1); } };
+  document.getElementById('toCover').onclick=function(){ drawer.classList.remove('on'); go(0); };
 
   // 全屏：能用网页全屏就用（安卓），不能就藏底栏（iPhone）
   function realFS(){var e=document.documentElement, f=e.requestFullscreen||e.webkitRequestFullscreen; if(f){try{var p=f.call(e); if(p&&p.catch)p.catch(function(){}); return true;}catch(x){} } return false;}
