@@ -12,6 +12,8 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Songti 
 body{display:flex;flex-direction:column;overflow:hidden}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px 4px;min-height:0}
 #book{margin:0 auto}
+.page{background:#fff;overflow:hidden}
+.page img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;-webkit-user-select:none;user-select:none;pointer-events:none}
 .bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid #e3ddd0}
 .bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;min-width:64px}
 .bar button:active{background:#f3ecdf}
@@ -30,15 +32,20 @@ body{display:flex;flex-direction:column;overflow:hidden}
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
-  var N=24, pages=[];
-  for(var i=1;i<=N;i++){pages.push('p/'+String(i).padStart(3,'0')+'.jpg');}
-  var flip=new St.PageFlip(document.getElementById('book'),{
+  var N=24, book=document.getElementById('book');
+  for(var i=1;i<=N;i++){
+    var d=document.createElement('div'); d.className='page';
+    if(i===1||i===N) d.setAttribute('data-density','hard');
+    var im=document.createElement('img'); im.src='p/'+String(i).padStart(3,'0')+'.jpg';
+    im.alt='第'+i+'页'; im.decoding='async'; d.appendChild(im); book.appendChild(d);
+  }
+  var flip=new St.PageFlip(book,{
     width:550,height:778,size:'stretch',
-    minWidth:260,maxWidth:1100,minHeight:368,maxHeight:1556,
+    minWidth:260,maxWidth:1414,minHeight:368,maxHeight:2000,
     showCover:true,usePortrait:true,mobileScrollSupport:false,
     maxShadowOpacity:0.35,flippingTime:700,autoSize:true
   });
-  flip.loadFromImages(pages);
+  flip.loadFromHTML(document.querySelectorAll('#book .page'));
   var num=document.getElementById('num');
   function upd(){num.textContent=(flip.getCurrentPageIndex()+1)+' / '+N;
     try{localStorage.setItem('adab_sample_page',flip.getCurrentPageIndex());}catch(e){}}
