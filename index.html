@@ -26,6 +26,12 @@ body.immersive .bar{display:none}
 body.immersive #stage{padding:0}
 #exitImm{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;border:1px solid #d8cfbd;background:#ffffffdd;border-radius:16px;padding:6px 12px}
 body.immersive #exitImm{display:block}
+.arrow{display:none;position:fixed;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:64px;border:none;border-radius:10px;background:#2a2a2a33;color:#fff;font-size:26px;line-height:64px;text-align:center;padding:0}
+.arrow:active{background:#2a2a2a66}
+#aPrev{left:4px} #aNext{right:4px}
+body.immersive .arrow{display:block}
+#immNum{display:none;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font-size:12px;color:var(--muted);background:#ffffffcc;border-radius:10px;padding:3px 8px}
+body.immersive #immNum{display:block}
 /* 放大看：单独一层，手指可自由拖动，按钮调大小 */
 #zoom{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
 #zoom.on{display:flex}
@@ -46,6 +52,9 @@ body.immersive #exitImm{display:block}
   <button id="fsBtn" aria-label="全屏">全屏</button>
 </div>
 <button id="exitImm">退出全屏</button>
+<button class="arrow" id="aPrev" aria-label="上一页">‹</button>
+<button class="arrow" id="aNext" aria-label="下一页">›</button>
+<span id="immNum"></span>
 <div id="zoom" role="dialog" aria-label="放大看">
   <div id="zbox"><img id="zimg" alt=""></div>
   <div class="zbar">
@@ -76,7 +85,7 @@ body.immersive #exitImm{display:block}
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
   var num=document.getElementById('num');
   function cur(){return flip.getCurrentPageIndex();}
-  function upd(){num.textContent=(cur()+1)+' / '+N;
+  function upd(){num.textContent=(cur()+1)+' / '+N; document.getElementById('immNum').textContent=(cur()+1)+' / '+N;
     try{localStorage.setItem('adab_sample_page',cur());}catch(e){}}
   flip.on('flip',upd);
   flip.on('init',function(){
@@ -85,6 +94,19 @@ body.immersive #exitImm{display:block}
   });
   document.getElementById('prev').onclick=function(){flip.flipPrev();};
   document.getElementById('next').onclick=function(){flip.flipNext();};
+  document.getElementById('aPrev').onclick=function(){flip.flipPrev();};
+  document.getElementById('aNext').onclick=function(){flip.flipNext();};
+  // 单指左右滑翻页（自己判，不全靠翻页库的拖角）
+  var sx=0, sy=0, st0=0, one=false, stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){one=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st0=Date.now();} else one=false; },{capture:true,passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(!one||e.touches.length) return; one=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3 && Date.now()-st0<800){
+      var before=cur();
+      setTimeout(function(){ var s='read'; try{s=flip.getState();}catch(x){} if(s==='read' && cur()===before){ if(dx<0) flip.flipNext(); else flip.flipPrev(); } },80);
+    }
+  },{capture:true});
 
   // 放大看
   var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
@@ -92,7 +114,7 @@ body.immersive #exitImm{display:block}
   document.getElementById('zoomBtn').onclick=function(){openZoom(2);};
   function openZoom(lv){zimg.src=src[cur()]; setZ(lv||2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;}
   // 在书上两指一捏、或双击，直接进放大
-  var stage=document.getElementById('stage'), lastTap=0;
+  var lastTap=0;
   stage.addEventListener('touchstart',function(e){
     if(e.touches.length>=2){e.preventDefault(); e.stopPropagation(); openZoom(2);}
   },{capture:true,passive:false});
