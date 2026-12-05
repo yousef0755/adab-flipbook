@@ -4,21 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>伊斯兰礼仪大全 · 萧林周 译（样张）</title>
 <style>
 :root{--bg:#f4f1ea;--ink:#2a2a2a;--muted:#8a8478;--gold:#a8863a;--bar:#ffffffee}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif SC","PingFang SC",serif;-webkit-tap-highlight-color:transparent}
-body{display:flex;flex-direction:column;overflow:hidden}
-#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px 4px;min-height:0}
+body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 6px 4px;min-height:0}
 #book{margin:0 auto}
 .page{background:#fff;overflow:hidden}
-.page img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;-webkit-user-select:none;user-select:none;pointer-events:none}
-.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid #e3ddd0}
-.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;min-width:64px}
+.page img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid #e3ddd0;flex-wrap:nowrap}
+.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;white-space:nowrap}
 .bar button:active{background:#f3ecdf}
-#num{font-size:14px;color:var(--muted);min-width:72px;text-align:center}
-.tip{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2a2a2acc;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;transition:opacity .6s;pointer-events:none}
+#num{font-size:13px;color:var(--muted);min-width:54px;text-align:center}
+.tip{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2a2a2acc;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;transition:opacity .6s;pointer-events:none;z-index:5;max-width:90vw;text-align:center}
+/* 全屏（iPhone 不支持网页真全屏时：藏掉底栏，只留一个小按钮） */
+body.immersive .bar{display:none}
+body.immersive #stage{padding:0}
+#exitImm{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;border:1px solid #d8cfbd;background:#ffffffdd;border-radius:16px;padding:6px 12px}
+body.immersive #exitImm{display:block}
+/* 放大看：单独一层，手指可自由拖动，按钮调大小 */
+#zoom{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
+#zoom.on{display:flex}
+#zbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#zimg{display:block;width:100%;height:auto;margin:0 auto}
+.zbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e3ddd0;background:#fff}
+.zbar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:8px 12px}
+#zpct{font-size:13px;color:var(--muted);min-width:44px;text-align:center}
 </style>
 </head>
 <body>
@@ -27,17 +42,30 @@ body{display:flex;flex-direction:column;overflow:hidden}
   <button id="prev" aria-label="上一页">上一页</button>
   <span id="num">1 / 24</span>
   <button id="next" aria-label="下一页">下一页</button>
+  <button id="zoomBtn" aria-label="放大看这一页">放大</button>
+  <button id="fsBtn" aria-label="全屏">全屏</button>
 </div>
-<div class="tip" id="tip">样张：前 24 页 · 手指左右滑动或点书边翻页</div>
+<button id="exitImm">退出全屏</button>
+<div id="zoom" role="dialog" aria-label="放大看">
+  <div id="zbox"><img id="zimg" alt=""></div>
+  <div class="zbar">
+    <button id="zout" aria-label="缩小">缩小</button>
+    <span id="zpct">100%</span>
+    <button id="zin" aria-label="再放大">放大</button>
+    <button id="zclose" aria-label="回到翻书">回到翻书</button>
+  </div>
+</div>
+<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 「放大」看清小字 · 「全屏」满屏看</div>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
-  var N=24, book=document.getElementById('book');
+  var N=24, book=document.getElementById('book'), src=[];
   for(var i=1;i<=N;i++){
+    var u='p/'+String(i).padStart(3,'0')+'.jpg'; src.push(u);
     var d=document.createElement('div'); d.className='page';
     if(i===1||i===N) d.setAttribute('data-density','hard');
-    var im=document.createElement('img'); im.src='p/'+String(i).padStart(3,'0')+'.jpg';
-    im.alt='第'+i+'页'; im.decoding='async'; d.appendChild(im); book.appendChild(d);
+    var im=document.createElement('img'); im.src=u; im.alt='第'+i+'页'; im.decoding='async';
+    d.appendChild(im); book.appendChild(d);
   }
   var flip=new St.PageFlip(book,{
     width:550,height:778,size:'stretch',
@@ -47,8 +75,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
   });
   flip.loadFromHTML(document.querySelectorAll('#book .page'));
   var num=document.getElementById('num');
-  function upd(){num.textContent=(flip.getCurrentPageIndex()+1)+' / '+N;
-    try{localStorage.setItem('adab_sample_page',flip.getCurrentPageIndex());}catch(e){}}
+  function cur(){return flip.getCurrentPageIndex();}
+  function upd(){num.textContent=(cur()+1)+' / '+N;
+    try{localStorage.setItem('adab_sample_page',cur());}catch(e){}}
   flip.on('flip',upd);
   flip.on('init',function(){
     try{var s=parseInt(localStorage.getItem('adab_sample_page'),10); if(s>0&&s<N){flip.turnToPage(s);} }catch(e){}
@@ -56,7 +85,24 @@ body{display:flex;flex-direction:column;overflow:hidden}
   });
   document.getElementById('prev').onclick=function(){flip.flipPrev();};
   document.getElementById('next').onclick=function(){flip.flipNext();};
-  setTimeout(function(){document.getElementById('tip').style.opacity=0;},3500);
+
+  // 放大看
+  var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
+  function setZ(v){z=Math.max(1,Math.min(4,v)); zimg.style.width=(z*100)+'%'; zpct.textContent=Math.round(z*100)+'%';}
+  document.getElementById('zoomBtn').onclick=function(){zimg.src=src[cur()]; setZ(2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;};
+  document.getElementById('zin').onclick=function(){setZ(z+0.5);};
+  document.getElementById('zout').onclick=function(){setZ(z-0.5);};
+  document.getElementById('zclose').onclick=function(){zoom.classList.remove('on');};
+
+  // 全屏：能用网页全屏就用（安卓），不能就藏底栏（iPhone）
+  function realFS(){var e=document.documentElement, f=e.requestFullscreen||e.webkitRequestFullscreen; if(f){try{var p=f.call(e); if(p&&p.catch)p.catch(function(){}); return true;}catch(x){} } return false;}
+  function exitFS(){var f=document.exitFullscreen||document.webkitExitFullscreen; if(f&&(document.fullscreenElement||document.webkitFullscreenElement)){try{f.call(document);}catch(x){}}}
+  function relayout(){setTimeout(function(){try{flip.update();}catch(x){} window.dispatchEvent(new Event('resize'));},120);}
+  document.getElementById('fsBtn').onclick=function(){realFS(); document.body.classList.add('immersive'); relayout();};
+  document.getElementById('exitImm').onclick=function(){exitFS(); document.body.classList.remove('immersive'); relayout();};
+  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement){document.body.classList.remove('immersive'); relayout();} });
+
+  setTimeout(function(){document.getElementById('tip').style.opacity=0;},4500);
 })();
 </script>
 </body>
