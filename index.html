@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>伊斯兰礼仪大全 · 萧林周 译（样张）</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#2a2a2a;--muted:#8a8478;--gold:#a8863a;--bar:#ffffffee}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif SC","PingFang SC",serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px 4px;min-height:0}
+#book{margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid #e3ddd0}
+.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;min-width:64px}
+.bar button:active{background:#f3ecdf}
+#num{font-size:14px;color:var(--muted);min-width:72px;text-align:center}
+.tip{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2a2a2acc;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;transition:opacity .6s;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="book"></div></div>
+<div class="bar">
+  <button id="prev" aria-label="上一页">上一页</button>
+  <span id="num">1 / 24</span>
+  <button id="next" aria-label="下一页">下一页</button>
+</div>
+<div class="tip" id="tip">样张：前 24 页 · 手指左右滑动或点书边翻页</div>
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){
+  var N=24, pages=[];
+  for(var i=1;i<=N;i++){pages.push('p/'+String(i).padStart(3,'0')+'.jpg');}
+  var flip=new St.PageFlip(document.getElementById('book'),{
+    width:550,height:778,size:'stretch',
+    minWidth:260,maxWidth:1100,minHeight:368,maxHeight:1556,
+    showCover:true,usePortrait:true,mobileScrollSupport:false,
+    maxShadowOpacity:0.35,flippingTime:700,autoSize:true
+  });
+  flip.loadFromImages(pages);
+  var num=document.getElementById('num');
+  function upd(){num.textContent=(flip.getCurrentPageIndex()+1)+' / '+N;
+    try{localStorage.setItem('adab_sample_page',flip.getCurrentPageIndex());}catch(e){}}
+  flip.on('flip',upd);
+  flip.on('init',function(){
+    try{var s=parseInt(localStorage.getItem('adab_sample_page'),10); if(s>0&&s<N){flip.turnToPage(s);} }catch(e){}
+    upd();
+  });
+  document.getElementById('prev').onclick=function(){flip.flipPrev();};
+  document.getElementById('next').onclick=function(){flip.flipNext();};
+  setTimeout(function(){document.getElementById('tip').style.opacity=0;},3500);
+})();
+</script>
+</body>
+</html>
