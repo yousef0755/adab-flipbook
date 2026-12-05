@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>伊斯兰礼仪大全 · 萧林周 译</title>
 <style>
-:root{--bg:#f4f1ea;--ink:#2a2a2a;--muted:#8a8478;--gold:#a8863a;--bar:#ffffffee;--edge:#e3ddd0}
+:root{--bg:#fff;--ink:#2a2a2a;--muted:#888;--gold:#a8863a;--bar:#fff;--edge:#e6e6e6}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif SC","PingFang SC",serif;-webkit-tap-highlight-color:transparent}
 body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
@@ -17,47 +17,47 @@ body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
 .page{background:#fff;overflow:hidden}
 .page img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
 .bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--edge)}
-.bar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 9px;white-space:nowrap}
-.bar button:active{background:#f3ecdf}
+.bar button{font:inherit;font-size:15px;border:1px solid #ddd;background:#fff;color:var(--ink);border-radius:8px;padding:8px 9px;white-space:nowrap}
+.bar button:active{background:#fff}
 #num{font-size:13px;color:var(--muted);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
 .tip{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2a2a2acc;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;transition:opacity .6s;pointer-events:none;z-index:5;max-width:90vw;text-align:center}
 body.immersive .bar{display:none}
 body.immersive #stage{padding:0}
-#exitImm{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;border:1px solid #d8cfbd;background:#ffffffdd;border-radius:16px;padding:6px 12px}
+#exitImm{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;font:inherit;font-size:13px;border:1px solid #ddd;background:#fff;border-radius:16px;padding:6px 12px}
 body.immersive #exitImm{display:block}
 .arrow{display:none;position:fixed;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:64px;border:none;border-radius:10px;background:#2a2a2a33;color:#fff;font-size:26px;line-height:64px;text-align:center;padding:0}
 .arrow:active{background:#2a2a2a66}
 #aPrev{left:4px} #aNext{right:4px}
 body.immersive .arrow{display:block}
-#immNum{display:none;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font-size:12px;color:var(--muted);background:#ffffffcc;border-radius:10px;padding:3px 8px}
+#immNum{display:none;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font-size:12px;color:var(--muted);background:#fff;border-radius:10px;padding:3px 8px}
 body.immersive #immNum{display:block}
 #zoom{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
 #zoom.on{display:flex}
 #zbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 #zimg{display:block;width:100%;max-width:none;height:auto;margin:0 auto}
 .zbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--edge);background:#fff}
-.zbar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:8px 12px}
+.zbar button{font:inherit;font-size:15px;border:1px solid #ddd;background:#fff;border-radius:8px;padding:8px 12px}
 #zpct{font-size:13px;color:var(--muted);min-width:44px;text-align:center}
 #drawer{display:none;position:fixed;inset:0;z-index:20}
 #drawer.on{display:block}
 #drawer .shade{position:absolute;inset:0;background:#0006}
-#drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,420px);background:#fffdf8;display:flex;flex-direction:column;box-shadow:2px 0 18px #0003}
+#drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,420px);background:#fff;display:flex;flex-direction:column;box-shadow:2px 0 18px #0003}
 .phead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--edge);font-size:17px;font-weight:700}
-.phead button{font:inherit;font-size:14px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:6px 10px}
+.phead button{font:inherit;font-size:14px;border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 10px}
 .jump{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--edge);align-items:center;font-size:14px;color:var(--muted)}
-.jump input{width:80px;font:inherit;font-size:15px;padding:6px 8px;border:1px solid #d8cfbd;border-radius:8px}
-.jump button{font:inherit;font-size:14px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:6px 10px}
+.jump input{width:80px;font:inherit;font-size:15px;padding:6px 8px;border:1px solid #ddd;border-radius:8px}
+.jump button{font:inherit;font-size:14px;border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 10px}
 #toc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-.ti{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee6d9;background:transparent;padding:12px 16px;font:inherit;font-size:15px;color:var(--ink)}
+.ti{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:transparent;padding:12px 16px;font:inherit;font-size:15px;color:var(--ink)}
 .ti span:last-child{color:var(--muted);font-size:13px;white-space:nowrap}
-.ti.cur{background:#f3ecdf}
+.ti.cur{background:#fff;font-weight:700}
 </style>
 </head>
 <body>
 <div id="stage"><div id="book"></div></div>
 <div class="bar">
   <button id="prev" aria-label="上一页">‹ 上页</button>
-  <span id="num">1 / 813</span>
+  <span id="num">1 / 811</span>
   <button id="next" aria-label="下一页">下页 ›</button>
   <button id="tocBtn" aria-label="目录">目录</button>
   <button id="zoomBtn" aria-label="放大看这一页">放大</button>
@@ -80,7 +80,7 @@ body.immersive #immNum{display:block}
   <div class="shade" id="shade"></div>
   <div class="panel">
     <div class="phead"><span>目录</span><button id="tocClose">关闭</button></div>
-    <div class="jump">跳到第 <input id="jumpIn" type="number" inputmode="numeric" min="1" max="813"> 页 <button id="jumpGo">去</button> <button id="toCover">封面</button></div>
+    <div class="jump">跳到第 <input id="jumpIn" type="number" inputmode="numeric" min="1" max="811"> 页 <button id="jumpGo">去</button> <button id="toCover">封面</button></div>
     <div id="toc"></div>
   </div>
 </div>
@@ -88,7 +88,7 @@ body.immersive #immNum{display:block}
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
-  var N=813, TOC=[{"title": "前言", "page": 8}, {"title": "本书大纲", "page": 14}, {"title": "礼仪在先贤传统中的地位", "page": 16}, {"title": "伊斯兰礼仪著述史", "page": 19}, {"title": "对真主及其使者的礼仪", "page": 21}, {"title": "租赁礼仪", "page": 53}, {"title": "为真主而结交的兄弟情谊及其权利", "page": 59}, {"title": "宣礼礼仪", "page": 74}, {"title": "请求准许入内的礼仪", "page": 82}, {"title": "求善拜礼仪", "page": 87}, {"title": "睡醒礼仪", "page": 92}, {"title": "献牲礼仪", "page": 96}, {"title": "坐静礼仪", "page": 98}, {"title": "使用眼线粉的礼仪", "page": 101}, {"title": "饮食礼仪", "page": 103}, {"title": "领导与治理礼仪", "page": 128}, {"title": "劝善戒恶礼仪", "page": 135}, {"title": "穿鞋礼仪", "page": 148}, {"title": "孝敬父母的礼仪", "page": 155}, {"title": "买卖礼仪", "page": 162}, {"title": "打呵欠礼仪", "page": 167}, {"title": "求医治疗礼仪", "page": 170}, {"title": "教养子女礼仪", "page": 174}, {"title": "命名礼仪", "page": 183}, {"title": "使用牙刷枝礼仪", "page": 188}, {"title": "诵读《古兰经》礼仪", "page": 191}, {"title": "忏悔礼仪", "page": 202}, {"title": "夫妻房事礼仪", "page": 210}, {"title": "聚礼日礼仪", "page": 219}, {"title": "丧葬礼仪", "page": 240}, {"title": "奋争礼仪", "page": 270}, {"title": "邻里礼仪", "page": 288}, {"title": "朝觐与副朝礼仪", "page": 294}, {"title": "发誓礼仪", "page": 311}, {"title": "研习并持守《古兰经》者的礼仪", "page": 318}, {"title": "浴室礼仪", "page": 326}, {"title": "离开清真寺礼仪", "page": 330}, {"title": "出门礼仪", "page": 332}, {"title": "进入清真寺礼仪", "page": 334}, {"title": "进入住宅礼仪", "page": 336}, {"title": "祈祷礼仪", "page": 340}, {"title": "宣教礼仪", "page": 355}, {"title": "宰牲礼仪", "page": 367}, {"title": "记念真主礼仪", "page": 371}, {"title": "梦境礼仪", "page": 381}, {"title": "乘骑礼仪", "page": 388}, {"title": "拜访礼仪", "page": 396}, {"title": "旅行礼仪", "page": 402}, {"title": "问安礼仪", "page": 424}, {"title": "饮水礼仪", "page": 436}, {"title": "头发礼仪", "page": 445}, {"title": "施舍礼仪", "page": 453}, {"title": "礼拜礼仪", "page": 462}, {"title": "维系亲属关系礼仪", "page": 494}, {"title": "斋戒礼仪", "page": 501}, {"title": "待客礼仪", "page": 517}, {"title": "道路礼仪", "page": 525}, {"title": "离婚礼仪", "page": 531}, {"title": "求学礼仪", "page": 543}, {"title": "夫妻相处礼仪", "page": 559}, {"title": "打喷嚏礼仪", "page": 573}, {"title": "探望病人礼仪", "page": 578}, {"title": "节日礼仪", "page": 591}, {"title": "大净礼仪", "page": 602}, {"title": "愤怒时的礼仪", "page": 606}, {"title": "教法裁决礼仪", "page": 613}, {"title": "天性礼仪", "page": 621}, {"title": "借贷礼仪", "page": 631}, {"title": "司法礼仪", "page": 639}, {"title": "如厕礼仪", "page": 649}, {"title": "夜间礼拜礼仪", "page": 660}, {"title": "书籍礼仪", "page": 667}, {"title": "衣着与装饰礼仪", "page": 675}, {"title": "会面与握手礼仪", "page": 685}, {"title": "集会礼仪", "page": 689}, {"title": "玩笑礼仪", "page": 702}, {"title": "清真寺礼仪", "page": 708}, {"title": "步行礼仪", "page": 714}, {"title": "灾祸与困厄时的礼仪", "page": 720}, {"title": "劝谏礼仪", "page": 728}, {"title": "婚姻礼仪", "page": 732}, {"title": "睡眠礼仪", "page": 750}, {"title": "电话礼仪", "page": 768}, {"title": "馈赠礼仪", "page": 785}, {"title": "遗嘱礼仪", "page": 790}, {"title": "小净礼仪", "page": 796}, {"title": "婚宴礼仪", "page": 805}, {"title": "结语", "page": 813}], KEY='adab_full_page', book=document.getElementById('book'), src=[], imgs=[];
+  var N=811, TOC=[{"title": "前言", "page": 8}, {"title": "本书大纲", "page": 14}, {"title": "礼仪在先贤传统中的地位", "page": 16}, {"title": "伊斯兰礼仪著述史", "page": 19}, {"title": "对真主及其使者的礼仪", "page": 21}, {"title": "租赁礼仪", "page": 53}, {"title": "为真主而结交的兄弟情谊及其权利", "page": 59}, {"title": "宣礼礼仪", "page": 74}, {"title": "请求准许入内的礼仪", "page": 82}, {"title": "求善拜礼仪", "page": 87}, {"title": "睡醒礼仪", "page": 91}, {"title": "献牲礼仪", "page": 95}, {"title": "坐静礼仪", "page": 97}, {"title": "使用眼线粉的礼仪", "page": 100}, {"title": "饮食礼仪", "page": 102}, {"title": "领导与治理礼仪", "page": 127}, {"title": "劝善戒恶礼仪", "page": 134}, {"title": "穿鞋礼仪", "page": 147}, {"title": "孝敬父母的礼仪", "page": 154}, {"title": "买卖礼仪", "page": 161}, {"title": "打呵欠礼仪", "page": 166}, {"title": "求医治疗礼仪", "page": 169}, {"title": "教养子女礼仪", "page": 173}, {"title": "命名礼仪", "page": 182}, {"title": "使用牙刷枝礼仪", "page": 187}, {"title": "诵读《古兰经》礼仪", "page": 190}, {"title": "忏悔礼仪", "page": 201}, {"title": "夫妻房事礼仪", "page": 209}, {"title": "聚礼日礼仪", "page": 218}, {"title": "丧葬礼仪", "page": 239}, {"title": "奋争礼仪", "page": 269}, {"title": "邻里礼仪", "page": 287}, {"title": "朝觐与副朝礼仪", "page": 293}, {"title": "发誓礼仪", "page": 310}, {"title": "研习并持守《古兰经》者的礼仪", "page": 317}, {"title": "浴室礼仪", "page": 325}, {"title": "离开清真寺礼仪", "page": 329}, {"title": "出门礼仪", "page": 331}, {"title": "进入清真寺礼仪", "page": 333}, {"title": "进入住宅礼仪", "page": 335}, {"title": "祈祷礼仪", "page": 339}, {"title": "宣教礼仪", "page": 354}, {"title": "宰牲礼仪", "page": 366}, {"title": "记念真主礼仪", "page": 370}, {"title": "梦境礼仪", "page": 380}, {"title": "乘骑礼仪", "page": 387}, {"title": "拜访礼仪", "page": 395}, {"title": "旅行礼仪", "page": 401}, {"title": "问安礼仪", "page": 423}, {"title": "饮水礼仪", "page": 435}, {"title": "头发礼仪", "page": 444}, {"title": "施舍礼仪", "page": 452}, {"title": "礼拜礼仪", "page": 461}, {"title": "维系亲属关系礼仪", "page": 493}, {"title": "斋戒礼仪", "page": 500}, {"title": "待客礼仪", "page": 516}, {"title": "道路礼仪", "page": 524}, {"title": "离婚礼仪", "page": 530}, {"title": "求学礼仪", "page": 542}, {"title": "夫妻相处礼仪", "page": 558}, {"title": "打喷嚏礼仪", "page": 572}, {"title": "探望病人礼仪", "page": 577}, {"title": "节日礼仪", "page": 590}, {"title": "大净礼仪", "page": 601}, {"title": "愤怒时的礼仪", "page": 605}, {"title": "教法裁决礼仪", "page": 611}, {"title": "天性礼仪", "page": 619}, {"title": "借贷礼仪", "page": 629}, {"title": "司法礼仪", "page": 637}, {"title": "如厕礼仪", "page": 647}, {"title": "夜间礼拜礼仪", "page": 658}, {"title": "书籍礼仪", "page": 665}, {"title": "衣着与装饰礼仪", "page": 673}, {"title": "会面与握手礼仪", "page": 683}, {"title": "集会礼仪", "page": 687}, {"title": "玩笑礼仪", "page": 700}, {"title": "清真寺礼仪", "page": 706}, {"title": "步行礼仪", "page": 712}, {"title": "灾祸与困厄时的礼仪", "page": 718}, {"title": "劝谏礼仪", "page": 726}, {"title": "婚姻礼仪", "page": 730}, {"title": "睡眠礼仪", "page": 748}, {"title": "电话礼仪", "page": 766}, {"title": "馈赠礼仪", "page": 783}, {"title": "遗嘱礼仪", "page": 788}, {"title": "小净礼仪", "page": 794}, {"title": "婚宴礼仪", "page": 803}, {"title": "结语", "page": 811}], KEY='adab_full_page', book=document.getElementById('book'), src=[], imgs=[];
   for(var i=1;i<=N;i++){
     var u='p/'+String(i).padStart(4,'0')+'.webp'; src.push(u);
     var d=document.createElement('div'); d.className='page';
