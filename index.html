@@ -55,7 +55,7 @@ body.immersive #exitImm{display:block}
     <button id="zclose" aria-label="回到翻书">回到翻书</button>
   </div>
 </div>
-<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 两指一捏或双击就放大 · 「全屏」满屏看</div>
+<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 两指张开放大、捏回去还原（全屏里也行）</div>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
@@ -107,7 +107,9 @@ body.immersive #exitImm{display:block}
   zbox.addEventListener('touchmove',function(e){
     if(e.touches.length===2&&pd>0){e.preventDefault();
       var cx=(zbox.scrollLeft+zbox.clientWidth/2)/zimg.offsetWidth, cy=(zbox.scrollTop+zbox.clientHeight/2)/zimg.offsetHeight;
-      setZ(pz*dist(e.touches)/pd);
+      var want=pz*dist(e.touches)/pd;
+      if(want<0.85){pd=0; zoom.classList.remove('on'); return;}  // 捏小到底＝回到翻书
+      setZ(want);
       zbox.scrollLeft=cx*zimg.offsetWidth-zbox.clientWidth/2; zbox.scrollTop=cy*zimg.offsetHeight-zbox.clientHeight/2;}
   },{passive:false});
   zbox.addEventListener('touchend',function(e){ if(e.touches.length<2) pd=0; });
