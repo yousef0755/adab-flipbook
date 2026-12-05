@@ -30,7 +30,7 @@ body.immersive #exitImm{display:block}
 #zoom{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
 #zoom.on{display:flex}
 #zbox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
-#zimg{display:block;width:100%;height:auto;margin:0 auto}
+#zimg{display:block;width:100%;max-width:none;height:auto;margin:0 auto}
 .zbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e3ddd0;background:#fff}
 .zbar button{font:inherit;font-size:15px;border:1px solid #d8cfbd;background:#fff;border-radius:8px;padding:8px 12px}
 #zpct{font-size:13px;color:var(--muted);min-width:44px;text-align:center}
@@ -55,7 +55,7 @@ body.immersive #exitImm{display:block}
     <button id="zclose" aria-label="回到翻书">回到翻书</button>
   </div>
 </div>
-<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 「放大」看清小字 · 「全屏」满屏看</div>
+<div class="tip" id="tip">样张：前 24 页 · 左右滑动翻页 · 两指一捏或双击就放大 · 「全屏」满屏看</div>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
@@ -89,7 +89,28 @@ body.immersive #exitImm{display:block}
   // 放大看
   var zoom=document.getElementById('zoom'), zimg=document.getElementById('zimg'), zpct=document.getElementById('zpct'), zbox=document.getElementById('zbox'), z=1;
   function setZ(v){z=Math.max(1,Math.min(4,v)); zimg.style.width=(z*100)+'%'; zpct.textContent=Math.round(z*100)+'%';}
-  document.getElementById('zoomBtn').onclick=function(){zimg.src=src[cur()]; setZ(2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;};
+  document.getElementById('zoomBtn').onclick=function(){openZoom(2);};
+  function openZoom(lv){zimg.src=src[cur()]; setZ(lv||2); zoom.classList.add('on'); zbox.scrollTop=0; zbox.scrollLeft=0;}
+  // 在书上两指一捏、或双击，直接进放大
+  var stage=document.getElementById('stage'), lastTap=0;
+  stage.addEventListener('touchstart',function(e){
+    if(e.touches.length>=2){e.preventDefault(); e.stopPropagation(); openZoom(2);}
+  },{capture:true,passive:false});
+  stage.addEventListener('touchend',function(e){
+    if(e.changedTouches.length===1 && e.touches.length===0){var t=Date.now(); if(t-lastTap<300){openZoom(2); lastTap=0;} else lastTap=t;}
+  },{capture:true});
+  stage.addEventListener('dblclick',function(){openZoom(2);});
+  // 放大层里两指捏合调大小
+  var pd=0, pz=1;
+  function dist(t){var dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.sqrt(dx*dx+dy*dy);}
+  zbox.addEventListener('touchstart',function(e){ if(e.touches.length===2){pd=dist(e.touches); pz=z;} },{passive:true});
+  zbox.addEventListener('touchmove',function(e){
+    if(e.touches.length===2&&pd>0){e.preventDefault();
+      var cx=(zbox.scrollLeft+zbox.clientWidth/2)/zimg.offsetWidth, cy=(zbox.scrollTop+zbox.clientHeight/2)/zimg.offsetHeight;
+      setZ(pz*dist(e.touches)/pd);
+      zbox.scrollLeft=cx*zimg.offsetWidth-zbox.clientWidth/2; zbox.scrollTop=cy*zimg.offsetHeight-zbox.clientHeight/2;}
+  },{passive:false});
+  zbox.addEventListener('touchend',function(e){ if(e.touches.length<2) pd=0; });
   document.getElementById('zin').onclick=function(){setZ(z+0.5);};
   document.getElementById('zout').onclick=function(){setZ(z-0.5);};
   document.getElementById('zclose').onclick=function(){zoom.classList.remove('on');};
